@@ -1,0 +1,29 @@
+import { ReactNode } from 'react'
+import { Track } from '../types'
+import TrackRow from './TrackRow'
+
+export function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="mb-7">
+      <h2 className="mb-1.5 font-display text-xl font-bold text-bone">{title}</h2>
+      {children}
+    </section>
+  )
+}
+
+export function TrackList({ tracks, empty }: { tracks: Track[]; empty?: string }) {
+  if (!tracks.length) return empty ? <p className="py-3 text-sm text-mute">{empty}</p> : null
+  return (
+    <div className="divide-y divide-ash/60">
+      {tracks.map((t, i) => (
+        <TrackRow key={`${t.source}:${t.id}`} track={t} list={tracks} index={i} />
+      ))}
+    </div>
+  )
+}
+
+export function Status({ loading, error }: { loading: boolean; error: boolean }) {
+  if (loading) return <p className="py-3 text-sm text-mute">Loading...</p>
+  if (error) return <p className="py-3 text-sm text-maroon">Could not load. Check your connection and try again.</p>
+  return null
+}
